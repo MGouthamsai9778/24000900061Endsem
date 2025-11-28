@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Reusable UI Components Library</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+    }
+
+    .navbar {
+      display: flex;
+      gap: 1rem;
+      padding: 1rem;
+      background: #222;
+      color: #fff;
+    }
+
+    .nav-link {
+      color: #fff;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .page {
+      display: none;
+      padding: 2rem;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* Reusable components base styles */
+    .ui-button {
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+      margin: 0.25rem;
+    }
+
+    .ui-input {
+      padding: 0.5rem;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      width: 100%;
+      box-sizing: border-box;
+      margin: 0.25rem 0;
+    }
+
+    .ui-card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 1rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      margin: 0.75rem 0;
+    }
+
+    .ui-card-title {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.2rem;
+    }
+
+    .ui-card-body {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <span class="nav-link" onclick="showPage('homePage')">Home Page</span>
+    <span class="nav-link" onclick="showPage('profilePage')">Profile Page</span>
+  </div>
+
+  <!-- PAGE 1: HOME -->
+  <div id="homePage" class="page active">
+    <h1>Home - FoodWise Portal</h1>
+
+    <!-- Using reusable Card with props via data- attributes -->
+    <div
+      class="ui-card"
+      data-title="Welcome to FoodWise"
+      data-body="Track food usage, reduce waste, and share with others."
+      data-title-color="#2c3e50"
+      data-body-color="#555"
+      data-font="'Poppins', sans-serif"
+    ></div>
+
+    <!-- Reusable Input and Button with different styles -->
+    <label>Subscribe to Updates:</label>
+    <input
+      class="ui-input"
+      type="email"
+      placeholder="Enter your email"
+      data-font="'Segoe UI', sans-serif"
+    />
+
+    <button
+      class="ui-button"
+      data-bg="#27ae60"
+      data-color="#ffffff"
+      data-font="'Poppins', sans-serif"
+    >
+      Subscribe
+    </button>
+
+    <button
+      class="ui-button"
+      data-bg="#ffffff"
+      data-color="#27ae60"
+      data-border="1px solid #27ae60"
+      data-font="'Courier New', monospace"
+    >
+      Learn More
+    </button>
+  </div>
+
+  <!-- PAGE 2: PROFILE -->
+  <div id="profilePage" class="page">
+    <h1>User Profile</h1>
+
+    <div
+      class="ui-card"
+      data-title="Hello, Ram!"
+      data-body="Here is a quick overview of your FoodWise activity."
+      data-title-color="#8e44ad"
+      data-body-color="#333"
+      data-font="'Georgia', serif"
+    ></div>
+
+    <label>Update Status:</label>
+    <input
+      class="ui-input"
+      type="text"
+      placeholder="What did you save from wasting today?"
+      data-font="'Roboto', sans-serif"
+    />
+
+    <button
+      class="ui-button"
+      data-bg="#2980b9"
+      data-color="#ffffff"
+      data-font="'Roboto', sans-serif"
+    >
+      Save Status
+    </button>
+
+    <button
+      class="ui-button"
+      data-bg="#f1c40f"
+      data-color="#000000"
+      data-font="'Times New Roman', serif"
+    >
+      View History
+    </button>
+  </div>
+
+  <script>
+    // Simple page switcher
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    // "Props" handler for reusable components using data- attributes
+
+    // Apply props for cards
+    document.querySelectorAll('.ui-card').forEach(card => {
+      const titleText = card.dataset.title || '';
+      const bodyText = card.dataset.body || '';
+      const titleColor = card.dataset.titleColor || '#000';
+      const bodyColor = card.dataset.bodyColor || '#333';
+      const fontFamily = card.dataset.font || 'Arial, sans-serif';
+
+      card.style.fontFamily = fontFamily;
+
+      const titleEl = document.createElement('h2');
+      titleEl.className = 'ui-card-title';
+      titleEl.textContent = titleText;
+      titleEl.style.color = titleColor;
+
+      const bodyEl = document.createElement('p');
+      bodyEl.className = 'ui-card-body';
+      bodyEl.textContent = bodyText;
+      bodyEl.style.color = bodyColor;
+
+      card.appendChild(titleEl);
+      card.appendChild(bodyEl);
+    });
+
+    // Apply props for buttons
+    document.querySelectorAll('.ui-button').forEach(btn => {
+      const bg = btn.dataset.bg || '#3498db';
+      const color = btn.dataset.color || '#ffffff';
+      const border = btn.dataset.border || 'none';
+      const fontFamily = btn.dataset.font || 'Arial, sans-serif';
+
+      btn.style.backgroundColor = bg;
+      btn.style.color = color;
+      btn.style.border = border;
+      btn.style.fontFamily = fontFamily;
+    });
+
+    // Apply props for inputs
+    document.querySelectorAll('.ui-input').forEach(input => {
+      const fontFamily = input.dataset.font || 'Arial, sans-serif';
+      input.style.fontFamily = fontFamily;
+    });
+  </script>
+</body>
+</html>
